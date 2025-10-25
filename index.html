@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel — Rank Your World (MVP)</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">✈️</span>
+      <h1>Travel — Rank Your World</h1>
+    </div>
+
+    <div class="header-right">
+      <label for="activeUser">Active user</label>
+      <select id="activeUser"></select>
+    </div>
+  </header>
+
+  <nav class="topnav">
+    <button data-view="feed" class="nav-btn active">Feed</button>
+    <button data-view="rank" class="nav-btn">Rank</button>
+    <button data-view="lists" class="nav-btn">Lists</button>
+    <button data-view="profile" class="nav-btn">Profile</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- FEED -->
+    <section id="view-feed" class="view show">
+      <h2>Home Feed</h2>
+      <p class="muted">See rankings and likes from people you follow.</p>
+      <div id="feedStream" class="stream"></div>
+    </section>
+
+    <!-- RANK -->
+    <section id="view-rank" class="view">
+      <h2>Rank Items</h2>
+
+      <div class="panel">
+        <h3>Create or choose a list</h3>
+        <div class="grid grid-2">
+          <div>
+            <label>Choose an existing list</label>
+            <select id="rankListSelect"></select>
+          </div>
+          <div>
+            <label>Or create a new list</label>
+            <div class="row gap">
+              <input id="newListName" placeholder="e.g., Romantic Destinations" />
+              <select id="newListType">
+                <option value="city">City 🌆</option>
+                <option value="hotel">Hotel 🏨</option>
+                <option value="tour">Tour 🧭</option>
+              </select>
+            </div>
+            <div class="chips" id="tagChips">
+              <span data-tag="romantic" class="chip">Romantic</span>
+              <span data-tag="resort" class="chip">Resort</span>
+              <span data-tag="adventure" class="chip">Adventure</span>
+              <span data-tag="boutique" class="chip">Boutique</span>
+              <span data-tag="family" class="chip">Family</span>
+              <span data-tag="budget" class="chip">Budget</span>
+            </div>
+            <button id="createListBtn" class="primary">Create & Use</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Add items to your list</h3>
+        <div class="row gap">
+          <input id="addItemName" placeholder="Name (Hotel/Landmark/City)" />
+          <input id="addItemMeta" placeholder="City / Notes (optional)" />
+          <button id="addItemBtn" class="secondary">Add</button>
+        </div>
+        <p class="muted small">Tip: add at least 3 items to make ranking fun.</p>
+      </div>
+
+      <div class="arena" id="arena" aria-live="polite">
+        <div class="card" id="cardA">
+          <div class="emoji" id="emojiA">🌆</div>
+          <div class="title" id="titleA">—</div>
+          <div class="meta" id="metaA"></div>
+          <button class="win-btn" id="winA">Prefer this</button>
+        </div>
+        <div class="vs">vs</div>
+        <div class="card" id="cardB">
+          <div class="emoji" id="emojiB">🏨</div>
+          <div class="title" id="titleB">—</div>
+          <div class="meta" id="metaB"></div>
+          <button class="win-btn" id="winB">Prefer this</button>
+        </div>
+      </div>
+
+      <div class="arena-controls">
+        <button id="tieBtn">Tie</button>
+        <button id="skipBtn">Skip</button>
+        <button id="reshowBtn">Reshuffle</button>
+      </div>
+
+      <div class="panel">
+        <h3>Current order</h3>
+        <ol id="currentOrder" class="ordered"></ol>
+      </div>
+    </section>
+
+    <!-- LISTS -->
+    <section id="view-lists" class="view">
+      <h2>Your Lists</h2>
+      <div id="myLists" class="list-grid"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view">
+      <h2>Profile</h2>
+      <div id="profileBlock" class="profile"></div>
+
+      <h3>People you may like</h3>
+      <div id="suggestedPeople" class="people-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>Built as an MVP demo. Your data saves to your browser (localStorage).</small>
+  </footer>
+
+  <script defer src="assets/js/sampleData.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
